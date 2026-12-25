@@ -1,0 +1,24 @@
+# Environment
+.env
+.venv/
+__pycache__/
+*.pyc
+
+# Data (only sources.json and eval.json are tracked)
+data/raw/
+data/processed/
+
+# Vector store
+chroma_db/
+*.chroma
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
