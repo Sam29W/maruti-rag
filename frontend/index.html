@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maruti Suzuki Brochure Q&A</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="brand">Maruti Suzuki Brochure Q&A</div>
+      <div class="sub">Showroom assistant &bull; answers from official brochures</div>
+    </header>
+
+    <!-- Model filter pills -->
+    <section class="card">
+      <div class="card-title">Model</div>
+      <div class="pills" id="modelPills">
+        <button class="pill pill-active" data-model="">All models</button>
+      </div>
+      <div class="hint" id="modelHint"></div>
+    </section>
+
+    <!-- Quick question chips -->
+    <section class="card">
+      <div class="card-title">Quick questions</div>
+      <div class="chips" id="quickChips"></div>
+    </section>
+
+    <!-- Ask -->
+    <section class="card">
+      <div class="card-title">Ask a question</div>
+      <div class="input-row">
+        <input type="text" id="questionInput" placeholder="e.g. Which Brezza variants get a 360 camera?" maxlength="500">
+        <button id="askBtn">Ask</button>
+      </div>
+      <p class="hint" id="rateHint"></p>
+    </section>
+
+    <!-- Answer -->
+    <section class="card" id="answerSection" style="display:none">
+      <div class="card-title">Answer</div>
+      <div id="answerText" class="answer-text"></div>
+      <div id="answerMeta" class="answer-meta"></div>
+      <div id="sources" class="sources"></div>
+    </section>
+
+    <!-- EMI tab -->
+    <section class="card">
+      <div class="card-title">EMI Calculator (estimate)</div>
+      <div class="emi-grid">
+        <div><label>Ex-showroom price (₹)</label><input type="number" id="emiPrice" placeholder="1000000"></div>
+        <div><label>RTO (₹)</label><input type="number" id="emiRto" placeholder="50000"></div>
+        <div><label>Insurance (₹)</label><input type="number" id="emiIns" placeholder="40000"></div>
+        <div><label>Other charges (₹)</label><input type="number" id="emiOther" placeholder="10000"></div>
+        <div><label>Discount (₹)</label><input type="number" id="emiDisc" placeholder="30000"></div>
+        <div><label>Exchange value (₹)</label><input type="number" id="emiExch" placeholder="100000"></div>
+        <div><label>Down payment (₹)</label><input type="number" id="emiDown" placeholder="200000"></div>
+        <div><label>Rate (% p.a.)</label><input type="number" id="emiRate" placeholder="8.5" step="0.1"></div>
+        <div><label>Tenure (months)</label><input type="number" id="emiTenure" placeholder="60"></div>
+      </div>
+      <button id="emiBtn">Calculate EMI</button>
+      <div id="emiResult" class="emi-result"></div>
+    </section>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
