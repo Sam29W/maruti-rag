@@ -47,6 +47,7 @@ CHROMA_COLLECTION = env("CHROMA_COLLECTION", "maruti_brochures")
 # --- LLM ---
 OLLAMA_BASE_URL = env("OLLAMA_BASE_URL", "http://localhost:11434")
 OLLAMA_MODEL = env("OLLAMA_MODEL", "qwen3.5:4b")
+LLM_TIMEOUT = env_int("LLM_TIMEOUT", 180)
 
 LLM_BASE_URL = env("LLM_BASE_URL", "")
 LLM_API_KEY = env("LLM_API_KEY", "")

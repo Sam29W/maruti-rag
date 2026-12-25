@@ -6,6 +6,7 @@ no-op (no duplicates).
 
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 from typing import Iterable
 
@@ -92,7 +93,8 @@ class Store:
     def _doc_id(self, rec: dict) -> str:
         meta = rec.get("metadata", {})
         text = rec.get("text", "")
-        return f"{meta.get('model','')}|{meta.get('page','')}|{meta.get('section','')}|{text[:80]}"
+        digest = hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]
+        return f"{meta.get('model','')}|{meta.get('page','')}|{meta.get('section','')}|{digest}"
 
     def _existing_ids(self) -> list[str]:
         try:
