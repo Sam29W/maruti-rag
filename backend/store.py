@@ -57,7 +57,12 @@ class Store:
 
     # ------------------------------------------------------------------ ingest
     def add_records(self, records: Iterable[dict]) -> list[str]:
-        """Add records, skipping any already present (stable id = model|page|feature)."""
+        """Add records/chunks, skipping any already present (stable id).
+
+        Each item is a dict with at least ``text`` and ``metadata`` (model,
+        source, page, section). Stable id = model|page|section|first-80-chars
+        of text so re-ingesting is idempotent (no duplicates).
+        """
         docs: list[str] = []
         metas: list[dict] = []
         ids: list[str] = []
@@ -67,16 +72,8 @@ class Store:
             doc_id = self._doc_id(rec)
             if doc_id in existing:
                 continue
-            docs.append(self._doc_text(rec))
-            metas.append(
-                {
-                    "model": rec.get("model", ""),
-                    "source": rec.get("source", ""),
-                    "page": str(rec.get("page", "")),
-                    "section": rec.get("section", ""),
-                    "feature": rec.get("feature", ""),
-                }
-            )
+            docs.append(rec["text"])
+            metas.append(dict(rec.get("metadata", {})))
             ids.append(doc_id)
 
         if docs:
@@ -93,7 +90,9 @@ class Store:
         return ids
 
     def _doc_id(self, rec: dict) -> str:
-        return f"{rec.get('model','')}|{rec.get('page','')}|{rec.get('feature','')}"
+        meta = rec.get("metadata", {})
+        text = rec.get("text", "")
+        return f"{meta.get('model','')}|{meta.get('page','')}|{meta.get('section','')}|{text[:80]}"
 
     def _existing_ids(self) -> list[str]:
         try:
@@ -101,13 +100,6 @@ class Store:
             return res.get("ids", []) if res else []
         except Exception:  # noqa: BLE001
             return []
-
-    def _doc_text(self, rec: dict) -> str:
-        variants = " ".join(f"{k} {v}" for k, v in sorted(rec["variants"].items()))
-        return (
-            f"{rec.get('model','')} {rec.get('section','')} {rec.get('feature','')} "
-            f"{variants} page {rec.get('page','')}"
-        )
 
     def _rebuild_bm25(self) -> None:
         if self._bm25_docs:
