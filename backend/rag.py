@@ -43,9 +43,11 @@ class Rag:
     def __init__(self, retriever: Retriever):
         self.retriever = retriever
 
-    def ask(self, question: str, top_k: int = 6) -> dict:
+    def ask(
+        self, question: str, top_k: int = 6, model: Optional[str] = None
+    ) -> dict:
         """Return dict: {answer, hits, used_llm, refusal}."""
-        model_filter = self._named_model(question)
+        model_filter = model or self._named_model(question)
         if model_filter:
             hits = self.retriever.retrieve(question, model=model_filter, top_k=top_k)
         else:
