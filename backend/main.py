@@ -3,6 +3,7 @@
 Endpoints:
   GET  /health          - service health
   GET  /models          - indexed brochure models
+  GET  /                - serves the phone UI frontend
   POST /ask             - ask a question (rate limited, length limited)
   POST /emi             - EMI + on-road price calculation
 
@@ -18,6 +19,8 @@ from typing import Optional
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 sys_path = Path(__file__).resolve().parents[0]
@@ -47,6 +50,17 @@ app.add_middleware(
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Content-Type"],
 )
+
+# ------------------------------------------------------------------ static frontend (served from same host)
+FRONTEND_DIR = Path(__file__).resolve().parents[1] / "frontend"
+if FRONTEND_DIR.is_dir():
+    app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR)), name="static")
+
+
+    @app.get("/", include_in_schema=False)
+    def frontend_index() -> FileResponse:
+        return FileResponse(str(FRONTEND_DIR / "index.html"))
+
 
 # ------------------------------------------------------------------ runtime state
 _store: Optional[Store] = None
